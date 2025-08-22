@@ -63,9 +63,24 @@ static void btn_event_cb(lv_event_t * event) {
   }
 }
 
+static void scr_event_cb(lv_event_t * event)
+{
+  uint8_t dir = lv_indev_get_gesture_dir(lv_indev_active());
+  Serial.println(dir);
+  if(LV_DIR_TOP == dir)
+  {
+    isPage2 = true;
+    // lv_scr_load(scr1);
+    lv_scr_load_anim(scr1, LV_SCR_LOAD_ANIM_MOVE_LEFT, 1000, 0, false);
+  }
+}
+
 void init_scr0()
 {
   scr0 = lv_obj_create(nullptr);
+
+  lv_obj_add_event_cb(scr0, scr_event_cb, LV_EVENT_GESTURE, nullptr);
+
   mLabel = lv_label_create(scr0);
   lv_obj_align(mLabel, LV_ALIGN_CENTER, 0, 0);
   lv_label_set_text(mLabel, "Hello World!");
